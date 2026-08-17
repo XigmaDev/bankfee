@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاسبه‌گر کارمزد ساتنا و پایا ۱۴۰۵</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px;color:#222}
+.box{max-width:600px;margin:auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 3px 15px #0001}
+h1{font-size:22px;margin-top:0} .card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;margin:8px 0 6px;font-weight:bold} input,button{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #bbb;font-size:16px}
+button{margin-top:12px;cursor:pointer} .result{margin-top:12px;font-size:20px;font-weight:bold;padding:12px;border-radius:8px;background:#eef6ee}
+small{color:#666}
+</style></head>
+<body><div class="box">
+<h1>محاسبه‌گر کارمزد ساتنا و پایا ۱۴۰۵</h1>
+<small>مبلغ نهایی = کارمزد طبق فرمول فایل + ۲۵٬۰۰۰ ریال</small>
+<div class="card"><h2>ساتنا</h2>
+<label>مبلغ ساتنا (ریال)</label><input id="satna" type="number" min="0" placeholder="مثلاً 2000000000">
+<button onclick="calcSatna()">محاسبه مبلغ نهایی</button><div id="rs" class="result">—</div></div>
+<div class="card"><h2>پایا</h2>
+<label>مبلغ پایا (ریال)</label><input id="paya" type="number" min="0" placeholder="مثلاً 1000000000">
+<button onclick="calcPaya()">محاسبه مبلغ نهایی</button><div id="rp" class="result">—</div></div>
+</div>
+<script>
+const fmt=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n))+' ریال';
+function calcSatna(){
+ let x=Number(document.getElementById('satna').value);
+ if(!Number.isFinite(x)||x<0){document.getElementById('rs').textContent='مبلغ را وارد کنید';return;}
+ let fee=x<1750000000?40000:x>2500000000?190000:(x*0.0002+40000-350000);
+ document.getElementById('rs').textContent=fmt(fee+25000);
+}
+function calcPaya(){
+ let x=Number(document.getElementById('paya').value);
+ if(!Number.isFinite(x)||x<0){document.getElementById('rp').textContent='مبلغ را وارد کنید';return;}
+ let fee=x<750000000?40000:x>1200000000?85000:(x*0.0001+40000-75000);
+ document.getElementById('rp').textContent=fmt(fee+25000);
+}
+</script></body></html>
